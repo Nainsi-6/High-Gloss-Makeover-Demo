@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display+SC:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", "Inter", sans-serif;
+  
+  --color-brand-bg: var(--bg);
+  --color-brand-surface: var(--surface);
+  --color-brand-primary: var(--text-primary);
+  --color-brand-secondary: var(--text-secondary);
+  --color-brand-accent: var(--accent);
+  --color-brand-gold: var(--accent-secondary);
+  --color-brand-card: var(--card-bg);
+  --color-brand-border: var(--border);
+  --color-brand-beige: var(--beige-color);
+  --color-border: var(--border);
+}
+
+:root {
+  --bg: #fff9fb;
+  --surface: #ffeef5;
+  --text-primary: #2b1320;
+  --text-secondary: #4e2c3b;
+  --accent: #e63980; /* glossy pink */
+  --accent-secondary: #d4af37; /* soft gold */
+  --beige-color: #f7ede2; /* warm luxurious cosmetics beige instead of harsh white */
+  --gradient: linear-gradient(135deg, #ff6fa5, #ffb6d9, #ffd9ec);
+  --card-bg: #ffffff;
+  --border: #f5d6e3;
+  
+  --gradient-glossy: linear-gradient(135deg, #e63980 0%, #ff7fae 50%, #d4af37 100%);
+  --shadow-gloss: 0 10px 30px -10px rgba(230, 57, 128, 0.2), 0 1px 3px rgba(230, 57, 128, 0.05);
+  --shadow-gold: 0 10px 30px -10px rgba(212, 175, 55, 0.25);
+}
+
+.dark {
+  --bg: #1a0e14;
+  --surface: #241420;
+  --text-primary: #fdf2f8;
+  --text-secondary: #d8a9bc;
+  --accent: #ff5c97;
+  --accent-secondary: #e6c068;
+  --gradient: linear-gradient(135deg, #2d0f22, #4a1635, #1a0e14);
+  --card-bg: #2a1620;
+  --border: #3d2030;
+  --beige-color: #fcecd7; /* beautiful soft champagne gold beige in dark mode */
+  
+  --gradient-glossy: linear-gradient(135deg, #ff5c97 0%, #ff8db3 50%, #e6c068 100%);
+  --shadow-gloss: 0 10px 30px -10px rgba(255, 92, 151, 0.3), 0 1px 3px rgba(255, 92, 151, 0.1);
+  --shadow-gold: 0 10px 30px -10px rgba(230, 192, 104, 0.2);
+}
+
+/* Base resets & transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* Custom glam animations & utility classes */
+@keyframes text-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg, 
+    var(--accent) 0%, 
+    var(--accent-secondary) 25%, 
+    var(--accent) 50%, 
+    var(--accent-secondary) 75%,
+    var(--accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer 6s infinite linear;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.animate-float {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(230, 57, 128, 0.4), 0 0 5px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(230, 57, 128, 0.7), 0 0 15px rgba(212, 175, 55, 0.5);
+  }
+}
+
+.glow-pulse {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(var(--card-bg) === '#ffffff' ? '255, 238, 245' : '42, 22, 32', 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Shimmer overlay for card shine */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.1) 52%,
+    transparent 55%
+  );
+  transform: rotate(45deg);
+  transition: transform 0.5s ease;
+  z-index: 5;
+  pointer-events: none;
+}
+.card-shine:hover::after {
+  transform: translate(50%, 50%) rotate(45deg);
+}
